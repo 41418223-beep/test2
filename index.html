@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<title>ch9-2使用CSS製作多層級選單(2)</title>
+<meta charset="utf-8">
+<style>
+ul{
+    margin: 0;
+    padding: 0;
+    list-style-type: none; 
+}
+.menu {
+    font-family: '標楷體';
+    font-size: 20px;
+}
+.menu > li { /*子選擇器，只有第一層*/
+    float: left;
+}
+.menu li {
+    position: relative;
+    padding: 0px;
+    border: #4682B4 2px solid; /* 修改：框線改為 2px 實線，並採用與淺藍背景同色系的加深藍色 (#4682B4 鋼藍色) */
+    border-radius: 5%; /* 新增：設定選單外框具有 5% 圓角 */
+    min-width: 120px;
+}
+.menu ul {
+    position: absolute;
+    z-index: 10;
+    top: 105%; /* 修改：由原本的 100% 改為 105%，使第一層子選單在對應上層選單下方 5% 處開始顯示 */
+    left: 5%; /* 新增：使第一層子選單在對應上層選單右方 5% 處開始顯示 */
+    display:none; /*預設ul不顯示*/
+}
+.menu ul li> ul {/*定義上一層ul li與下一層ul的距離*/
+    z-index: 20;
+    top: 5%; /* 維持：相對於上一層子選單項目往下偏移 5% 處顯示 */
+    left: 105%; /* 修改：由原本的 95% 改為 105%，使下一層子選單在對應上層選單右方 5% 處開始顯示 */
+}
+.menu a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    background-color: #B0E0E6; /* 新增：設定同色系淺藍底色，避免圖片未載入時背景透明 */
+    background-image: url(img/btn1.png);
+    background-size: cover;
+    border-radius: 5%; /* 新增：設定超連結按鈕背景同步具有 5% 圓角，避免直角超出外框 */
+    color: black;
+}
+.menu a:hover {
+    background-color: #5F9EA0; /* 新增：滑鼠移入時的加深同色系底色 */
+    background-image: url(img/btn2.png);
+    background-size: cover;
+    color: white;
+}
+.menu li:hover > ul {
+    display: block; /*移動到li，li下一層的ul才顯示*/
+}
+</style>
+</head>
+<body>
+<ul class="menu">
+    <li><a href="#">台北景點</a>
+        <ul>
+            <li><a href="#">台北101</a></li>
+            <li><a href="#">迪化街</a></li>
+            <li><a href="#">士林夜市</a></li>
+        </ul>
+    </li>
+    <li><a href="#">澎湖景點</a>
+        <ul>
+            <li><a href="#">跨海大橋</a></li>
+            <li><a href="#">沙灘</a></li>
+            <li><a href="#">觀音亭</a></li>
+        </ul>
+    </li>
+    <li><a href="#">台南景點</a>
+        <ul>
+            <li><a href="#">赤崁樓</a></li>
+            <li><a href="#">台南孔廟</a></li>
+            <li><a href="#">台南小吃>></a>
+                <ul>
+                    <li><a href="#">八寶冰</a></li>
+                    <li><a href="#">蚵仔煎</a></li>
+                    <li><a href="#">米糕</a></li>
+                    <li><a href="#">牛肉湯</a></li>
+                    <li><a href="#">肉燥飯</a></li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+</ul>
+</body>
+</html>
